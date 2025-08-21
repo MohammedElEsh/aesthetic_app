@@ -61,6 +61,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirmPasswordValidationMessage => 'Passwords do not match';
 
   @override
+  String get toggleLanguage => 'Toggle Language';
+
+  @override
+  String get welcome => 'Welcome';
+
+  @override
   String get fullNameValidationMessage =>
       'Name must start with an uppercase letter';
 
@@ -141,6 +147,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startShopping => 'Start Shopping';
 
   @override
+  String get success => 'Success';
+
+  @override
+  String get close => 'Close';
+
+  @override
   String get continueShopping => 'Continue Shopping';
 
   @override
@@ -160,9 +172,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkout => 'Checkout';
-
-  @override
-  String get welcome => 'Welcome';
 
   @override
   String get addedToCart => 'Added to cart';

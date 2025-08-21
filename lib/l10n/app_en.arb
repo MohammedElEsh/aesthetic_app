@@ -18,6 +18,8 @@
   "emailValidationMessage": "Please enter a valid email address",
   "passwordValidationMessage": "Password must be at least 6 characters",
   "confirmPasswordValidationMessage": "Passwords do not match",
+  "toggleLanguage": "Toggle Language",
+  "welcome": "Welcome",
   "fullNameValidationMessage": "Name must start with an uppercase letter",
   "ok": "OK",
   
@@ -46,6 +48,8 @@
   "clear": "Clear",
   "emptyCart": "Your cart is empty",
   "startShopping": "Start Shopping",
+  "success": "Success",
+  "close": "Close",
   "continueShopping": "Continue Shopping",
   "removedFromCart": "Item removed from cart",
   "totalItems": "Total Items",

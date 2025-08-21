@@ -61,6 +61,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get confirmPasswordValidationMessage => 'كلمات المرور غير متطابقة';
 
   @override
+  String get toggleLanguage => 'تغيير اللغة';
+
+  @override
+  String get welcome => 'مرحبًا';
+
+  @override
   String get fullNameValidationMessage => 'يجب أن يبدأ الاسم بحرف كبير';
 
   @override
@@ -139,6 +145,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get startShopping => 'ابدأ التسوق';
 
   @override
+  String get success => 'نجاح';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
   String get continueShopping => 'مواصلة التسوق';
 
   @override
@@ -158,9 +170,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get checkout => 'الدفع';
-
-  @override
-  String get welcome => 'مرحبًا';
 
   @override
   String get addedToCart => 'تمت الإضافة إلى السلة';

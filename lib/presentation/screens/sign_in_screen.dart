@@ -4,6 +4,7 @@ import '../../l10n/app_localizations.dart';
 
 import '../../core/utils/app_routes.dart';
 import '../providers/auth_provider.dart';
+import '../widgets/custom_app_bar.dart';
 import '../widgets/custom_text_field.dart';
 
 class SignInScreen extends StatefulWidget {
@@ -35,7 +36,28 @@ class _SignInScreenState extends State<SignInScreen> {
       );
 
       if (success && mounted) {
-        Navigator.of(context).pushReplacementNamed(AppRoutes.home);
+        final localizations = AppLocalizations.of(context)!;
+        // Show success dialog
+        await showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(localizations.success),
+            content: Text(localizations.accountSignInSuccessfully),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop(); // Close dialog
+                  // Navigate to home screen with fade transition
+                  Navigator.of(context).pushReplacementNamed(
+                    AppRoutes.home,
+                    arguments: {'animate': true},
+                  );
+                },
+                child: Text(localizations.close),
+              ),
+            ],
+          ),
+        );
       }
     }
   }
@@ -46,8 +68,8 @@ class _SignInScreenState extends State<SignInScreen> {
     final authProvider = Provider.of<AuthProvider>(context);
     
     return Scaffold(
-      appBar: AppBar(
-        title: Text(localizations.signIn),
+      appBar: CustomAppBar(
+        title: localizations.signIn,
       ),
       body: SafeArea(
         child: Padding(

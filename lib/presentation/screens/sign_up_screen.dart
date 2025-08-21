@@ -4,6 +4,7 @@ import '../../l10n/app_localizations.dart';
 
 import '../../core/utils/app_routes.dart';
 import '../providers/auth_provider.dart';
+import '../widgets/custom_app_bar.dart';
 import '../widgets/custom_text_field.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -41,7 +42,28 @@ class _SignUpScreenState extends State<SignUpScreen> {
       );
 
       if (success && mounted) {
-        Navigator.of(context).pushReplacementNamed(AppRoutes.home);
+        final localizations = AppLocalizations.of(context)!;
+        // Show success dialog
+        await showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(localizations.success),
+            content: Text(localizations.accountCreatedSuccessfully),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop(); // Close dialog
+                  // Navigate to home screen with fade transition
+                  Navigator.of(context).pushReplacementNamed(
+                    AppRoutes.home,
+                    arguments: {'animate': true},
+                  );
+                },
+                child: Text(localizations.close),
+              ),
+            ],
+          ),
+        );
       }
     }
   }
@@ -52,8 +74,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final authProvider = Provider.of<AuthProvider>(context);
     
     return Scaffold(
-      appBar: AppBar(
-        title: Text(localizations.signUp),
+      appBar: CustomAppBar(
+        title: localizations.signUp,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -81,8 +103,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   label: localizations.fullName,
                   hint: localizations.enterFullName,
                   validator: (value) {
-                    if (value == null || value.isEmpty) {
+                    if (value == null || value.trim().isEmpty) {
                       return localizations.fullNameRequired;
+                    }
+                    if (value.trim()[0] != value.trim()[0].toUpperCase()) {
+                      return localizations.fullNameValidationMessage;
                     }
                     return null;
                   },

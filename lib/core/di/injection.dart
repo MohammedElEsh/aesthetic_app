@@ -11,6 +11,7 @@ import '../../domain/usecases/sign_in.dart';
 import '../../domain/usecases/sign_up.dart';
 import '../../presentation/providers/auth_provider.dart';
 import '../../presentation/providers/cart_provider.dart';
+import '../../presentation/providers/language_provider.dart';
 
 final getIt = GetIt.instance;
 
@@ -48,5 +49,9 @@ Future<void> initDependencies() async {
       addToCartUseCase: getIt(),
       removeFromCartUseCase: getIt(),
     ),
+  );
+  
+  getIt.registerFactory(
+    () => LanguageProvider(),
   );
 }

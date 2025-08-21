@@ -18,6 +18,8 @@
   "emailValidationMessage": "الرجاء إدخال عنوان بريد إلكتروني صالح",
   "passwordValidationMessage": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
   "confirmPasswordValidationMessage": "كلمات المرور غير متطابقة",
+  "toggleLanguage": "تغيير اللغة",
+  "welcome": "مرحبا",
   "fullNameValidationMessage": "يجب أن يبدأ الاسم بحرف كبير",
   "ok": "موافق",
   
@@ -46,6 +48,8 @@
   "clear": "مسح",
   "emptyCart": "السلة فارغة",
   "startShopping": "ابدأ التسوق",
+  "success": "نجاح",
+  "close": "إغلاق",
   "continueShopping": "مواصلة التسوق",
   "removedFromCart": "تمت إزالة العنصر من السلة",
   "totalItems": "إجمالي العناصر",

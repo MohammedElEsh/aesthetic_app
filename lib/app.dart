@@ -7,6 +7,7 @@ import 'core/utils/app_routes.dart';
 import 'core/utils/app_theme.dart';
 import 'presentation/providers/auth_provider.dart';
 import 'presentation/providers/cart_provider.dart';
+import 'presentation/providers/language_provider.dart';
 import 'l10n/app_localizations.dart';
 
 class AestheticApp extends StatelessWidget {
@@ -18,13 +19,15 @@ class AestheticApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => getIt<AuthProvider>()),
         ChangeNotifierProvider(create: (_) => getIt<CartProvider>()),
+        ChangeNotifierProvider(create: (_) => getIt<LanguageProvider>()),
       ],
-      child: MaterialApp(
+      child: Consumer<LanguageProvider>(
+        builder: (context, languageProvider, child) => MaterialApp(
         title: 'Aesthetic Flow Shop',
         theme: AppTheme.lightTheme,
         debugShowCheckedModeBanner: false,
         initialRoute: AppRoutes.welcome,
-        routes: AppRoutes.routes,
+        onGenerateRoute: AppRoutes.generateRoute,
         localizationsDelegates: const [
           AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
@@ -35,6 +38,8 @@ class AestheticApp extends StatelessWidget {
           Locale('en'), // English
           Locale('ar'), // Arabic
         ],
+        locale: languageProvider.currentLocale,
+      ),
       ),
     );
   }

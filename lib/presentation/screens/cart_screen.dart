@@ -4,6 +4,7 @@ import '../../l10n/app_localizations.dart';
 
 import '../providers/cart_provider.dart';
 import '../widgets/cart_item_card.dart';
+import '../widgets/custom_app_bar.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
@@ -14,9 +15,9 @@ class CartScreen extends StatelessWidget {
     final cartProvider = Provider.of<CartProvider>(context);
     
     return Scaffold(
-      appBar: AppBar(
-        title: Text(localizations.cart),
-        actions: [
+      appBar: CustomAppBar(
+        title: localizations.cart,
+        additionalActions: [
           if (cartProvider.itemCount > 0)
             IconButton(
               icon: const Icon(Icons.delete_outline),

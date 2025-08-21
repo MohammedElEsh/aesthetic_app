@@ -200,6 +200,18 @@ abstract class AppLocalizations {
   /// **'Passwords do not match'**
   String get confirmPasswordValidationMessage;
 
+  /// No description provided for @toggleLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle Language'**
+  String get toggleLanguage;
+
+  /// No description provided for @welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get welcome;
+
   /// No description provided for @fullNameValidationMessage.
   ///
   /// In en, this message translates to:
@@ -356,6 +368,18 @@ abstract class AppLocalizations {
   /// **'Start Shopping'**
   String get startShopping;
 
+  /// No description provided for @success.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get success;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
   /// No description provided for @continueShopping.
   ///
   /// In en, this message translates to:
@@ -397,12 +421,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checkout'**
   String get checkout;
-
-  /// No description provided for @welcome.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome'**
-  String get welcome;
 
   /// No description provided for @addedToCart.
   ///
